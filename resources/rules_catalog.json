@@ -1,0 +1,147 @@
+{
+  "version": "1.0.0",
+  "rules": [
+    {
+      "rule_id": "R01",
+      "priority": 10,
+      "scope": "row_identity_and_layer",
+      "name": "行身份锁定与来源层级标注",
+      "auto_allowed": true,
+      "action": "分配并锁定不可变 row_id、source_id、source_locator；标注 record_layer（primary_obs / derived_stat / secondary_cite / figure_est）",
+      "escalates_when": "row_id 重复或缺少来源定位（missing_source_locator）",
+      "failure_codes": ["duplicate_row_id", "missing_source_locator"]
+    },
+    {
+      "rule_id": "R02",
+      "priority": 20,
+      "scope": "encoding_and_typography",
+      "name": "编码、可逆乱码与排版符号修复",
+      "auto_allowed": true,
+      "action": "剥离 UTF-8 BOM、修复可逆 UTF-8/Latin1 乱码（Î¼→μ、Â±→±、Â°→°、Ã—→×）、HTML 实体与 LaTeX 变音符解码、NFKC 空白清理",
+      "escalates_when": "存在不可恢复 U+FFFD 乱码或修复将改动阿拉伯数字",
+      "failure_codes": ["unrecoverable_mojibake", "digit_altering_repair_blocked"]
+    },
+    {
+      "rule_id": "R03",
+      "priority": 30,
+      "scope": "field_mapping_and_split",
+      "name": "字段映射、表头拆单位与未映射列保留",
+      "auto_allowed": true,
+      "action": "按别名词表映射规范列名；拆分表头内置单位 Property (unit) 与单元格值+单位合写；未映射列原样保留至 unmapped_columns",
+      "escalates_when": "列单位与表头/单元格内嵌单位冲突，或宽表列含义不明确",
+      "failure_codes": ["header_cell_unit_conflict", "unmapped_column"]
+    },
+    {
+      "rule_id": "R04",
+      "priority": 40,
+      "scope": "missing_semantics",
+      "name": "五分类缺失语义置空（严禁插补）",
+      "auto_allowed": true,
+      "action": "将缺失标记置为 null 并分类为 not_reported / not_detected / below_lod_loq / not_applicable / pending_clarification",
+      "escalates_when": "短横线语义不明、n.d. 未明确未检出或未测定、异常占位码（如 -999）",
+      "failure_codes": ["missing_ambiguous_dash", "nd_meaning_ambiguous", "sentinel_placeholder"]
+    },
+    {
+      "rule_id": "R05",
+      "priority": 50,
+      "scope": "bibliographic_normalization",
+      "name": "书目与文献标识规范化",
+      "auto_allowed": true,
+      "action": "DOI 去前缀转小写并做语法校验（标注仅语法合法）、PMID/arXiv/作者名/ISO 日期统一；卷期出版年与网络首发日期双列并存",
+      "escalates_when": "非法 DOI/PMID/年份或同文献标识符冲突",
+      "failure_codes": ["invalid_doi", "invalid_pmid", "invalid_year", "identifier_conflict"]
+    },
+    {
+      "rule_id": "R06",
+      "priority": 60,
+      "scope": "numeric_and_compound_parse",
+      "name": "本地化数字与七类复合数值结构化拆分",
+      "auto_allowed": true,
+      "action": "处理欧式小数逗号（需声明）、中文分组空格、千分位逗号、科学计数法；无损拆分点值、±误差、括号末位不确定度 5.23(4)、闭区间 a–b、删失不等式 <LOD",
+      "escalates_when": "孤立歧义逗号数字（如 3,250）、单格多无序数字、不可解析文本、疑似上标引文粘连",
+      "failure_codes": ["ambiguous_locale_number", "unparseable_value", "superscript_citation_suspect"]
+    },
+    {
+      "rule_id": "R07",
+      "priority": 70,
+      "scope": "synonym_and_entity_normalization",
+      "name": "物质、指标与实验条件同义词归一",
+      "auto_allowed": true,
+      "action": "按显式词典与论文自明缩写 Full Name (ABBR) 归一；还原化学式下标并输出对照表",
+      "escalates_when": "盐型/水合物/晶型/价态/立体构型差异（禁止自动合并）或词典外近似拼写",
+      "failure_codes": ["non_mergeable_chemical_form", "unverified_synonym_candidate"]
+    },
+    {
+      "rule_id": "R08",
+      "priority": 80,
+      "scope": "unit_conversion_and_metrology",
+      "name": "计量防呆与精确十进制单位换算",
+      "auto_allowed": true,
+      "action": "学科常用单位优先（按量级分组）；7 维 SI 量纲代数 + Decimal 精确换算保尾零；大小写严格隔离；温差仅线性缩放；名义龄期与非十进制塌缩豁免",
+      "escalates_when": "未知单位、量纲不符、缺物性常数（摩尔质量/密度/效价）、未明示分母基准的百分比、跨表同指标单位冲突",
+      "failure_codes": [
+        "unknown_unit",
+        "dimension_mismatch",
+        "unconvertible_missing_constant",
+        "ambiguous_percent_basis",
+        "non_decimal_collapse_skipped",
+        "cross_table_unit_conflict"
+      ]
+    },
+    {
+      "rule_id": "R09",
+      "priority": 90,
+      "scope": "range_and_outlier_guard",
+      "name": "物理值域校验与 500 倍词头滑移预警",
+      "auto_allowed": true,
+      "action": "按标准后单位检查已知物理范围与相对中位数 ≥500× 离群值；仅标记不裁剪不删行",
+      "escalates_when": "数值超出物理允许区间或触发 ≥500× 词头滑移预警",
+      "failure_codes": ["out_of_range", "prefix_slip_500x_suspect"]
+    },
+    {
+      "rule_id": "R10",
+      "priority": 100,
+      "scope": "context_isolated_dedup_and_conflict",
+      "name": "五元组上下文去重与四态冲突判定",
+      "auto_allowed": true,
+      "action": "按 source|entity|metric|conditions|denominator|unit 判定：duplicate_record 留代表行不物理删行；replicate_experiment 全量保留不取均值；distinct_context 禁止跨条件误并；scientific_conflict 双边保留",
+      "escalates_when": "同键不同值科学冲突、跨来源同值、缺失条件上下文",
+      "failure_codes": ["scientific_conflict", "cross_source_same_value", "missing_context_for_dedup"]
+    },
+    {
+      "rule_id": "R11",
+      "priority": 110,
+      "scope": "statistical_isolation",
+      "name": "统计隔离防线与双表分离导出",
+      "auto_allowed": true,
+      "action": "自动将未解单位/未知单位/缺值/区间/删失不等式/科学冲突/重复次行/二次转引标为 include_in_stats=false 并写明排除理由；同步生成 cleaned_all 与 stats_ready",
+      "escalates_when": "统计表可用行数为 0",
+      "failure_codes": ["empty_stats_table"]
+    },
+    {
+      "rule_id": "R12",
+      "priority": 120,
+      "scope": "model_or_human_review_replay",
+      "name": "带逐字引文门槛的复核决策重跑",
+      "auto_allowed": false,
+      "action": "对 review_decisions.json 中非放行决策验中原文逐字 quote 后写入配置并重跑清洗，记为 R-REVIEW-*",
+      "escalates_when": "复核决策缺少 basis 或 quote 无法在原文逐字命中",
+      "failure_codes": ["review_decision_basis_unverified"]
+    }
+  ],
+  "sub_codes": {
+    "FMT-ENC": "可逆编码/乱码/HTML/LaTeX 字符清理（未改变数值量纲）",
+    "FMT-NUM": "本地化数字空格、千分位、小数逗号、科学计数法格式清理（未改变数值量纲）",
+    "FMT-CMP": "区间、正负误差、括号末位不确定度、删失不等式结构化拆分",
+    "FMT-BIB": "书目 DOI/PMID/arXiv/作者/日期格式规范化",
+    "FMT-SYN": "字段别名或实体/指标/条件同义词规范化",
+    "CONV-LIN": "同量纲精确十进制或线性因子换算",
+    "CONV-AFF": "仿射温标换算（中心值加偏移，不确定度仅线性缩放）",
+    "CONV-CMP": "复合单位逐分量 7 维量纲换算",
+    "CONV-PCT": "明确分母基准的百分比精确十进制移位换算",
+    "R55": "统计隔离防线排除（保留在全量表供追溯，移出统计干净表）",
+    "R-REVIEW-UNIT": "经逐字引文验证的单位补全/确认重跑",
+    "R-REVIEW-MAP": "经逐字引文验证的字段/同义词确认重跑",
+    "R-REVIEW-EXCL": "经逐字引文验证的行排除/保留裁决重跑"
+  }
+}

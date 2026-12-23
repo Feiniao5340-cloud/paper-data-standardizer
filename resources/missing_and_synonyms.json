@@ -1,0 +1,67 @@
+{
+  "version": "1.0.0",
+  "missing_tokens": {
+    "not_reported": ["", "na", "n/a", "n.a.", "nr", "n/r", "not reported", "none", "null", "nil", "unknown", "unk", "未报告", "未提及", "无数据", "缺测", "空白"],
+    "not_detected": ["nd", "n.d.", "not detected", "undetected", "未检出", "未检测到"],
+    "below_lod_loq": ["bdl", "blq", "<lod", "<loq", "below lod", "below loq", "below detection limit", "低于检出限", "低于定量限"],
+    "not_applicable": ["n/a (structural)", "not applicable", "na_structural", "不适用", "无须检验", "不作检验"],
+    "pending_clarification": ["-", "—", "–", "--", "---", "−", "?", "tbd", "待定", "待确认"]
+  },
+  "sentinel_placeholders": ["-999", "-9999", "99999", "-99.9", "9999"],
+  "material_synonyms": {
+    "titania": "TiO2",
+    "titanium dioxide": "TiO2",
+    "二氧化钛": "TiO2",
+    "silica": "SiO2",
+    "silicon dioxide": "SiO2",
+    "二氧化硅": "SiO2",
+    "alumina": "Al2O3",
+    "氧化铝": "Al2O3",
+    "copper": "Cu",
+    "铜": "Cu",
+    "sodium hydroxide": "NaOH",
+    "氢氧化钠": "NaOH",
+    "fly ash": "FA",
+    "粉煤灰": "FA",
+    "granulated blast furnace slag": "GBFS",
+    "矿渣": "GBFS",
+    "limestone powder": "LP",
+    "石灰石粉": "LP"
+  },
+  "condition_synonyms": {
+    "room temperature": "RT",
+    "ambient temperature": "RT",
+    "室温": "RT",
+    "acetonitril": "acetonitrile",
+    "乙腈": "acetonitrile",
+    "water": "H2O",
+    "去离子水": "DI water",
+    "deionized water": "DI water",
+    "placebo": "placebo",
+    "安慰剂": "placebo"
+  },
+  "non_mergeable_form_patterns": [
+    "\\b(?:HCl|hydrochloride|sulfate|sulphate|mesylate|tosylate|tartrate|citrate|sodium|potassium|calcium|acetate)\\b",
+    "[·•.]\\s*\\d*\\s*H2O\\b|\\b(?:mono|di|tri|tetra|penta|hexa|hepta)?hydrate\\b|水合物",
+    "\\b(?:\\([RSDEZL±+-]+\\)|cis-|trans-|alpha-|beta-|α-|β-|γ-|δ-|anatase|rutile|brookite|锐钛矿|金红石)\\b",
+    "\\b(?:Fe2\\+|Fe3\\+|Cu\\+|Cu2\\+|Mn2\\+|Mn4\\+|Cr3\\+|Cr6\\+|\\(II\\)|\\(III\\)|\\(IV\\))\\b"
+  ],
+  "mojibake_replacements": {
+    "Î¼": "μ",
+    "Âµ": "µ",
+    "Â±": "±",
+    "Â°": "°",
+    "Ã—": "×",
+    "â€“": "–",
+    "â€”": "—",
+    "â‰¤": "≤",
+    "â‰¥": "≥",
+    "Î±": "α",
+    "Î²": "β",
+    "Î³": "γ",
+    "Î”": "Δ",
+    "Î©": "Ω",
+    "â„ƒ": "℃",
+    "â„«": "Å"
+  }
+}
